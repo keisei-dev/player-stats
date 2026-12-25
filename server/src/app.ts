@@ -1,12 +1,14 @@
 import express from "express";
 import cors from "cors";
 import { query } from "./db.js";
+import { blockWritesWhenReadOnly } from "./read-only.js";
 import { performancesRouter } from "./routes/performances.js";
 import { rankingsRouter } from "./routes/rankings.js";
 
 export function createApp() {
   const app = express();
   app.use(cors());
+  app.use(blockWritesWhenReadOnly);
   app.use(express.json());
 
   app.use("/api/performances", performancesRouter);
