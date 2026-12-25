@@ -1,8 +1,11 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { apiGet, clientApiBase } from "../../lib/api.js";
+import { isReadOnly } from "../../../../server/src/read-only.js";
 
 const { id } = Astro.params;
+const readOnly = isReadOnly();
+const heading = readOnly ? "Performance Details" : "Edit Performance";
 let performance = null;
 let error = "";
 
@@ -23,15 +26,15 @@ function initials(name = "") {
 }
 ---
 
-<Layout title={performance ? `Edit ${performance.player_name}` : "Edit Performance"} active="performances">
+<Layout title={performance ? `${readOnly ? "" : "Edit "}${performance.player_name}` : heading} active="performances">
   <a class="back-link" href="/performances">← Back to Performances</a>
 
   <div class="page-header">
     <div>
-      <h2>Edit Performance</h2>
-      <p>Update match stats or delete this record.</p>
+      <h2>{heading}</h2>
+      <p>{readOnly ? "Match stats for this player." : "Update match stats or delete this record."}</p>
     </div>
-    {performance && (
+    {performance && !readOnly && (
       <button class="btn btn-danger" type="button" id="delete-btn" data-id={performance.id}>
         Delete
       </button>
@@ -70,7 +73,7 @@ function initials(name = "") {
       </div>
 
       <form class="card" id="edit-form" data-api={clientApiBase()} data-id={performance.id}>
-        <div class="form-grid">
+        <fieldset class="form-grid" disabled={readOnly}>
           <label>
             Opponent team
             <input class="field" name="opponent_team" value={performance.opponent_team || ""} />
@@ -103,11 +106,13 @@ function initials(name = "") {
             Player rating
             <input class="field" type="number" step="0.1" name="player_rating" value={performance.player_rating ?? ""} />
           </label>
-        </div>
-        <div class="form-actions">
-          <a class="btn btn-secondary" href="/performances">Cancel</a>
-          <button class="btn btn-primary" type="submit">Update Performance</button>
-        </div>
+        </fieldset>
+        {!readOnly && (
+          <div class="form-actions">
+            <a class="btn btn-secondary" href="/performances">Cancel</a>
+            <button class="btn btn-primary" type="submit">Update Performance</button>
+          </div>
+        )}
       </form>
     </>
   )}

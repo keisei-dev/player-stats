@@ -13,6 +13,7 @@ A full-stack app for browsing, searching, and managing FIFA World Cup 2026 playe
 - **Paginated list** of player performances with server-side pagination and a rows-per-page selector (10 / 25 / 50 / 100).
 - **Search, filter, and sort.** Search by player name (case-insensitive `ILIKE`), filter by position or team, and sort by name, team, position, match date, goals, assists, minutes, or rating.
 - **Full CRUD.** View the details of any record, edit its stats, delete it, or create a new one.
+- **Read-only public demo.** The Vercel deployment has no login, so the API answers writes with 403 and the UI hides the create, edit, and delete controls. Run the app locally to use them.
 - **Rankings page** with per-player totals: matches played, total goals, total assists, and average rating.
 - **Clear API errors**, for example 400 for an unknown player or match, 409 for a duplicate player and match pair, and 404 when a record isn't found.
 
@@ -95,7 +96,7 @@ To load the CSV into a hosted database instead of using `psql`, use `npm run db:
 npm test
 ```
 
-Vitest and Supertest exercise the Express routes: the performances list (search, position, team, sort, page, page size), validation, 400 and 404 responses, the 409 duplicate case, and rankings (sort and limit). A few unit tests cover the query parsers, the SSL pool settings, and the seed SQL. The database client is mocked, so the suite does not need Postgres. `npm run typecheck` runs `tsc` on the server.
+Vitest and Supertest exercise the Express routes: the performances list (search, position, team, sort, page, page size), validation, 400 and 404 responses, the 409 duplicate case, rankings (sort and limit), and the read-only mode of the public demo. A few unit tests cover the query parsers, the SSL pool settings, and the seed SQL. The database client is mocked, so the suite does not need Postgres. `npm run typecheck` runs `tsc` on the server.
 
 GitHub Actions runs typecheck, the tests, and `npm run build` on every push and pull request.
 
