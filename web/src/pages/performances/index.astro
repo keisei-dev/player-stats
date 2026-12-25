@@ -1,6 +1,9 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { apiGet } from "../../lib/api.js";
+import { isReadOnly } from "../../../../server/src/read-only.js";
+
+const readOnly = isReadOnly();
 
 const url = Astro.url;
 const page = url.searchParams.get("page") || "1";
@@ -89,7 +92,7 @@ for (let i = start; i <= end; i++) pageNumbers.push(i);
   <div class="page-header">
     <div>
       <h2>Player Performances</h2>
-      <p>Browse, search, and manage match performance records.</p>
+      <p>{readOnly ? "Browse and search match performance records." : "Browse, search, and manage match performance records."}</p>
     </div>
     <div class="toolbar">
       <form method="get" action="/performances" class="toolbar">
@@ -108,7 +111,7 @@ for (let i = start; i <= end; i++) pageNumbers.push(i);
         />
         <button class="btn btn-secondary" type="submit">Search</button>
         <button class="btn btn-secondary" type="button" id="toggle-filters">Filters</button>
-        <a class="btn btn-primary" href="/performances/new">+ Add Performance</a>
+        {!readOnly && <a class="btn btn-primary" href="/performances/new">+ Add Performance</a>}
       </form>
     </div>
   </div>

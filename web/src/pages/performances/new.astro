@@ -1,6 +1,9 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { clientApiBase } from "../../lib/api.js";
+import { isReadOnly } from "../../../../server/src/read-only.js";
+
+if (isReadOnly()) return Astro.redirect("/performances");
 ---
 
 <Layout title="Add Performance" active="performances">
